@@ -69,7 +69,7 @@ export async function upsertGiftPacket(
     const shareCode = normalized.shareCode ?? generateShareCode();
     try {
       const result = await db.query(
-        `INSERT INTO "gift-packets" (${columns})
+        `INSERT INTO public."gift-packets" (${columns})
          VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
          ON CONFLICT (chain_id, contract_address, packet_id) DO UPDATE SET
            creator_address = EXCLUDED.creator_address,
@@ -110,7 +110,7 @@ export async function listGiftPackets(
 ): Promise<GiftPacketRecord[]> {
   const result = await db.query(
     `SELECT ${columns}
-     FROM "gift-packets"
+     FROM public."gift-packets"
      WHERE creator_address = $1
      ORDER BY created_block_timestamp DESC`,
     [normalizeAddress(creatorAddress)],
@@ -124,7 +124,7 @@ export async function getGiftPacketByShareCode(
 ): Promise<GiftPacketRecord | null> {
   const result = await db.query(
     `SELECT ${columns}
-     FROM "gift-packets"
+     FROM public."gift-packets"
      WHERE share_code = $1
      LIMIT 1`,
     [shareCode],
@@ -138,7 +138,7 @@ export async function getGiftPacketByPacketId(
 ): Promise<GiftPacketRecord | null> {
   const result = await db.query(
     `SELECT ${columns}
-     FROM "gift-packets"
+     FROM public."gift-packets"
      WHERE packet_id = $1
      ORDER BY created_block_timestamp DESC
      LIMIT 1`,
